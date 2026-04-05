@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Better Call Law</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="nav-bar">
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+            <span id="themeIcon">O</span>
+        </button>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">BETTER CALL LAW</div>
+            <div class="tagline">LEGAL ANALYSIS SYSTEM</div>
+        </header>
+
+        <div class="main-grid">
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        Case Intake
+                        <span class="badge">ACTIVE</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="scroll-area">
+                        <div class="section">
+                            <div class="section-header">Fundamental Elements</div>
+
+                            <div class="question-item">
+                                <div class="question-row">
+                                    <div class="question-label">Was a clear OFFER made?</div>
+                                    <label class="toggle-container">
+                                        <input type="checkbox" class="toggle-input" id="offer_made">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="question-hint">عرض واضح ومحدد من أحد الطرفين</div>
+                            </div>
+
+                            <div class="question-item">
+                                <div class="question-row">
+                                    <div class="question-label">Was the offer ACCEPTED?</div>
+                                    <label class="toggle-container">
+                                        <input type="checkbox" class="toggle-input" id="acceptance_communicated">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="question-hint">قبول العرض وإبلاغه لمقدم العرض</div>
+                            </div>
+
+                            <div class="question-item">
+                                <div class="question-label">Consideration VALUE (USD)?</div>
+                                <div class="question-hint">قيمة المقابل المتبادل بالدولار</div>
+                                <input type="number" class="input-field" id="consideration_value" value="0">
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-header">Legality & Capacity</div>
+
+                            <div class="question-item">
+                                <div class="question-row">
+                                    <div class="question-label">Legal purpose contract?</div>
+                                    <label class="toggle-container">
+                                        <input type="checkbox" class="toggle-input" id="contract_legality">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="question-hint">العقد لغرض قانوني</div>
+                            </div>
+
+                            <div class="question-item">
+                                <div class="question-label">Age of YOUNGEST party?</div>
+                                <div class="question-hint">عمر أصغر طرف مشارك</div>
+                                <input type="number" class="input-field" id="youngest_party_age" value="0">
+                            </div>
+
+                            <div class="question-item">
+                                <div class="question-label">Contract TYPE?</div>
+                                <div class="question-hint">نوع العقد: ضروريات أو كماليات</div>
+                                <select class="select-field" id="contract_type">
+                                    <option value="essential">Essential</option>
+                                    <option value="non-essential">Non-Essential</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-header">Consent Validity</div>
+
+                            <div class="question-item">
+                                <div class="question-row">
+                                    <div class="question-label">Physical DURESS?</div>
+                                    <label class="toggle-container">
+                                        <input type="checkbox" class="toggle-input" id="duress_physical">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="question-hint">إكراه جسدي أو تهديد</div>
+                            </div>
+
+                            <div class="question-item">
+                                <div class="question-row">
+                                    <div class="question-label">Economic DURESS?</div>
+                                    <label class="toggle-container">
+                                        <input type="checkbox" class="toggle-input" id="duress_economic">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="question-hint">إكراه اقتصادي أو ضغط مالي</div>
+                            </div>
+
+                            <div class="question-item">
+                                <div class="question-row">
+                                    <div class="question-label">Undue INFLUENCE?</div>
+                                    <label class="toggle-container">
+                                        <input type="checkbox" class="toggle-input" id="undue_influence">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="question-hint">نفوذ غير مشروع</div>
+                            </div>
+
+                            <div class="question-item">
+                                <div class="question-row">
+                                    <div class="question-label">FRAUD detected?</div>
+                                    <label class="toggle-container">
+                                        <input type="checkbox" class="toggle-input" id="fraud">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="question-hint">احتيال أو خداع متعمد</div>
+                            </div>
+
+                            <div class="question-item">
+                                <div class="question-row">
+                                    <div class="question-label">MISREPRESENTATION?</div>
+                                    <label class="toggle-container">
+                                        <input type="checkbox" class="toggle-input" id="misrepresentation">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="question-hint">تضليل أو بيانات كاذبة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        Legal Verdict
+                        <span class="badge">READY</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="result-block">
+                        <div class="result-label">Triggered Rule</div>
+                        <div class="result-value" id="ruleResult">Awaiting analysis...</div>
+                    </div>
+
+                    <div class="result-block">
+                        <div class="result-label">Legal Precedent</div>
+                        <div class="result-value highlight" id="precedentResult">None</div>
+                    </div>
+
+                    <div class="action-grid" style="margin-top: 20px;">
+                        <button class="btn btn-primary" onclick="analyzeContract()">Analyze Contract</button>
+                        <button class="btn btn-secondary" onclick="showReasoning()">Reasoning</button>
+                        <button class="btn btn-secondary" onclick="showBackwardChain()">Backward Chain</button>
+                        <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                        <button class="btn btn-secondary" onclick="searchCase()">Search Cases</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reasoningModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Inference Chain</div>
+                <button class="close-btn" onclick="closeModal('reasoningModal')">X</button>
+            </div>
+            <div class="modal-body" id="reasoningContent"></div>
+        </div>
+    </div>
+
+    <div id="backwardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Backward Chaining</div>
+                <button class="close-btn" onclick="closeModal('backwardModal')">Close</button>
+            </div>
+            <div class="modal-body">
+                <div class="result-label" style="margin-bottom: 12px;">Select Target Verdict</div>
+                <div class="verdict-selector" id="verdictSelector">
+                    <div class="verdict-option" data-verdict="VALID">Valid Contract</div>
+                    <div class="verdict-option" data-verdict="VOID (MINOR)">Void (Minor)</div>
+                    <div class="verdict-option" data-verdict="VOID (ILLEGAL)">Void (Illegal)</div>
+                    <div class="verdict-option" data-verdict="VOIDABLE (DURESS)">Voidable (Duress)</div>
+                    <div class="verdict-option" data-verdict="VOIDABLE (ECONOMIC)">Voidable (Economic)</div>
+                    <div class="verdict-option" data-verdict="VOIDABLE (UNDUE INFLUENCE)">Voidable (Influence)</div>
+                    <div class="verdict-option" data-verdict="VOIDABLE (FRAUD)">Voidable (Fraud)</div>
+                    <div class="verdict-option" data-verdict="UNENFORCEABLE">Unenforceable</div>
+                </div>
+                <div id="backwardResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let lastReasoningChain = null;
+        let lastPrecedent = null;
+        let selectedVerdict = null;
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        function getFormData() {
+            return {
+                offer_made: document.getElementById('offer_made').checked ? 'yes' : 'no',
+                acceptance_communicated: document.getElementById('acceptance_communicated').checked ? 'yes' : 'no',
+                consideration_value: document.getElementById('consideration_value').value,
+                contract_legality: document.getElementById('contract_legality').checked ? 'yes' : 'no',
+                youngest_party_age: document.getElementById('youngest_party_age').value,
+                contract_type: document.getElementById('contract_type').value,
+                duress_physical: document.getElementById('duress_physical').checked ? 'yes' : 'no',
+                duress_economic: document.getElementById('duress_economic').checked ? 'yes' : 'no',
+                undue_influence: document.getElementById('undue_influence').checked ? 'yes' : 'no',
+                fraud: document.getElementById('fraud').checked ? 'yes' : 'no',
+                misrepresentation: document.getElementById('misrepresentation').checked ? 'yes' : 'no'
+            };
+        }
+
+        async function analyzeContract() {
+            const data = getFormData();
+            const ruleResult = document.getElementById('ruleResult');
+            const precedentResult = document.getElementById('precedentResult');
+
+            ruleResult.innerHTML = '<span class="spinner"></span> Analyzing...';
+
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                ruleResult.textContent = result.rule_name;
+                precedentResult.textContent = result.precedent;
+                precedentResult.className = result.precedent !== 'None' ? 'result-value highlight' : 'result-value';
+                lastReasoningChain = result.reasoning_chain;
+                lastPrecedent = result.precedent;
+
+                if (result.rule_name === 'No Rule') {
+                    alert('No final rule triggered. Please review your inputs.');
+                }
+            } catch (error) {
+                ruleResult.textContent = 'Error occurred';
+                console.error('Error:', error);
+            }
+        }
+
+        function showReasoning() {
+            if (!lastReasoningChain || lastReasoningChain.length === 0) {
+                alert('Please analyze a contract first.');
+                return;
+            }
+
+            let html = '<div class="result-label" style="margin-bottom: 12px;">DEDUCTION STEPS - خطوات الاستنتاج</div>';
+
+            lastReasoningChain.forEach((step, index) => {
+                html += `
+                    <div class="step-card">
+                        <div class="step-title">Step ${index + 1}: Rule ${step.id} - ${step.name}</div>
+                        <div class="step-text">${step.expl || ''}</div>
+                        ${step.fact && !step.fact.includes('FINAL') ? `<div class="step-text" style="margin-top: 6px; color: var(--accent-gold);">Result: ${step.fact}</div>` : ''}
+                    </div>
+                `;
+            });
+
+            const verdict = document.getElementById('ruleResult').textContent;
+            if (verdict !== 'Awaiting analysis...' && verdict !== 'No Rule') {
+                const arabicVerdict = getArabicVerdict(verdict);
+                html += `
+                    <div style="margin-top: 28px;">
+                        <div class="result-label" style="margin-bottom: 12px;">FINAL VERDICT - الحكم النهائي</div>
+                        <div style="background: linear-gradient(135deg, var(--accent-gold), #D4AF37); border-radius: 14px; padding: 24px; text-align: center;">
+                            <div style="font-size: 1.15rem; font-weight: 700; color: white; margin-bottom: 8px;">${verdict}</div>
+                            <div style="font-size: 1.3rem; color: rgba(255,255,255,0.95); font-weight: 600;">${arabicVerdict}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('reasoningContent').innerHTML = html;
+            document.getElementById('reasoningModal').style.display = 'block';
+        }
+
+        function getArabicVerdict(verdict) {
+            const arabicMap = {
+                'Valid': 'عقد صحيح',
+                'VOID': 'باطل',
+                'MINOR': 'قاصر',
+                'ILLEGAL': 'غير قانوني',
+                'VOIDABLE': 'قابل للإبطال',
+                'DURESS': 'إكراه',
+                'ECONOMIC': 'اقتصادي',
+                'UNDUE INFLUENCE': 'نفوذ غير مشروع',
+                'FRAUD': 'احتيال',
+                'MISREPRESENTATION': 'تضليل',
+                'UNENFORCEABLE': 'غير قابل للتنفيذ',
+                'No Consideration': 'لا يوجد مقابل'
+            };
+
+            for (const [key, value] of Object.entries(arabicMap)) {
+                if (verdict.includes(key)) {
+                    if (key === 'Valid') return value;
+                    if (verdict.includes('VOID') && verdict.includes('MINOR')) return 'باطل - قاصر';
+                    if (verdict.includes('VOID') && verdict.includes('ILLEGAL')) return 'باطل - غير قانوني';
+                    if (verdict.includes('VOIDABLE') && verdict.includes('DURESS')) return 'قابل للإبطال - إكراه';
+                    if (verdict.includes('VOIDABLE') && verdict.includes('ECONOMIC')) return 'قابل للإبطال - اقتصادي';
+                    if (verdict.includes('VOIDABLE') && verdict.includes('INFLUENCE')) return 'قابل للإبطال - نفوذ';
+                    if (verdict.includes('VOIDABLE') && verdict.includes('FRAUD')) return 'قابل للإبطال - احتيال';
+                }
+            }
+            return 'حكم قانوني';
+        }
+
+        const SCENARIOS = {
+            'VALID': {
+                goal: 'Valid Enforceable Contract - عقد صحيح وقابل للتنفيذ',
+                scenario: 'A standard agreement where an offer was made, accepted, and backed by consideration. The parties are of legal age, the purpose is lawful, and consent was given freely without any pressure.',
+                arabic_scenario: 'اتفاقية قياسية حيث تم تقديم عرض وقبوله، وهي مدعومة بمقابل. الأطراف في سن قانونية، والغرض مشروع، وتم إعطاء الرضا بحرية دون أي ضغوط.',
+                requirements: [
+                    { fact: 'offer_made', value: 'yes' },
+                    { fact: 'acceptance_communicated', value: 'yes' },
+                    { fact: 'consideration_value', value: '>0' },
+                    { fact: 'contract_legality', value: 'yes' },
+                    { fact: 'youngest_party_age', value: '>=18' },
+                    { fact: 'duress_physical', value: 'no' },
+                    { fact: 'duress_economic', value: 'no' },
+                    { fact: 'undue_influence', value: 'no' },
+                    { fact: 'fraud', value: 'no' },
+                    { fact: 'misrepresentation', value: 'no' }
+                ]
+            },
+            'VOID (MINOR)': {
+                goal: 'Void Contract (Minor Involvement) - عقد باطل (طرف قاصر)',
+                scenario: 'One of the parties involved is under the legal age of 18, and the contract pertains to non-essential goods or services, making it legally void from the start.',
+                arabic_scenario: 'أحد الأطراف المشاركة تحت السن القانوني (18 عاماً)، ويتعلق العقد بسلع أو خدمات غير ضرورية، مما يجعله باطلاً قانوناً من البداية.',
+                requirements: [
+                    { fact: 'offer_made', value: 'yes' },
+                    { fact: 'acceptance_communicated', value: 'yes' },
+                    { fact: 'youngest_party_age', value: '<18' },
+                    { fact: 'contract_type', value: 'non-essential' }
+                ]
+            },
+            'VOID (ILLEGAL)': {
+                goal: 'Void Contract (Illegal Purpose) - عقد باطل (غرض غير قانوني)',
+                scenario: 'The contract was formed for a purpose that violates public policy or existing laws, rendering it completely unenforceable by any court.',
+                arabic_scenario: 'تم إبرام العقد لغرض ينتهك السياسة العامة أو القوانين القائمة، مما يجعله غير قابل للتنفيذ تماماً من قبل أي محكمة.',
+                requirements: [
+                    { fact: 'contract_legality', value: 'no' }
+                ]
+            },
+            'VOIDABLE (DURESS)': {
+                goal: 'Voidable Contract (Physical Duress) - قابل للإبطال (إكراه جسدي)',
+                scenario: 'Consent was obtained through actual physical force or threats of physical harm, giving the victim the legal right to cancel the agreement.',
+                arabic_scenario: 'تم الحصول على الرضا من خلال القوة البدنية الفعلية أو التهديد بالأذى الجسدي، مما يمنح الضحية الحق القانوني في إلغاء الاتفاقية.',
+                requirements: [
+                    { fact: 'duress_physical', value: 'yes' }
+                ]
+            },
+            'VOIDABLE (ECONOMIC)': {
+                goal: 'Voidable Contract (Economic Duress) - قابل للإبطال (إكراه اقتصادي)',
+                scenario: 'Consent was coerced through illegitimate commercial pressure or threats to ruin a party financially, leaving them with no practical alternative.',
+                arabic_scenario: 'تم الحصول على الرضا بالإكراه من خلال ضغوط تجارية غير مشروعة أو تهديدات بتدمير طرف مالياً، مما لا يترك له بدلاً عملياً.',
+                requirements: [
+                    { fact: 'duress_economic', value: 'yes' }
+                ]
+            },
+            'VOIDABLE (UNDUE INFLUENCE)': {
+                goal: 'Voidable Contract (Undue Influence) - قابل للإبطال (نفوذ غير مشروع)',
+                scenario: 'A stronger party exploited a position of power or trust to take unfair advantage of a weaker party, undermining their free will.',
+                arabic_scenario: 'استغل طرف أقوى موقع سلطة أو ثقة للاستفادة بشكل غير عادل من طرف أضعف، مما يقوض إرادته الحرة.',
+                requirements: [
+                    { fact: 'undue_influence', value: 'yes' }
+                ]
+            },
+            'VOIDABLE (FRAUD)': {
+                goal: 'Voidable Contract (Fraud/Misrepresentation) - قابل للإبطال (احتيال)',
+                scenario: 'A party was induced into the contract by intentional deception or false statements regarding material facts of the deal.',
+                arabic_scenario: 'تم استدراج طرف إلى العقد عن طريق الخداع المتعمد أو التصريحات الكاذبة فيما يتعلق بالحقائق الجوهرية للاتفاق.',
+                requirements: [
+                    { fact: 'fraud', value: 'yes' }
+                ]
+            },
+            'UNENFORCEABLE': {
+                goal: 'Unenforceable (No Consideration) - غير قابل للتنفيذ (انعدام المقابل)',
+                scenario: 'The agreement lacks a mutual exchange of value (consideration), meaning it is merely a gratuitous promise rather than a binding contract.',
+                arabic_scenario: 'تفتقر الاتفاقية إلى التبادل المتبادل للقيمة (المقابل)، مما يعني أنها مجرد وعد تبرعي وليست عقداً ملزماً.',
+                requirements: [
+                    { fact: 'consideration_value', value: '0' }
+                ]
+            }
+        };
+
+        async function analyzeBackward(verdict) {
+            const resultsDiv = document.getElementById('backwardResults');
+            const result = SCENARIOS[verdict];
+
+            if (!result) {
+                resultsDiv.innerHTML = '<div class="step-text" style="text-align: center; padding: 20px;">Scenario not found.</div>';
+                return;
+            }
+
+            let html = '<div style="margin-top: 24px;">';
+            html += '<div class="result-label" style="margin-bottom: 10px;">TARGET OUTCOME - النتيجة المستهدفة</div>';
+            html += '<div class="step-card" style="border-left-color: var(--accent-gold); background: var(--bg-tertiary);">';
+            html += '<div class="step-title">Final Verdict</div>';
+            html += `<div class="step-text" style="font-weight: 600; color: var(--accent-gold);">${result.goal}</div>`;
+            html += '</div>';
+
+            html += '<div class="result-label" style="margin: 24px 0 10px;">LEGAL SCENARIO - السيناريو القانوني</div>';
+            html += '<div class="step-card">';
+            html += `<div class="step-text" style="font-style: italic; color: var(--text-primary); margin-bottom: 10px;">"${result.scenario}"</div>`;
+            html += `<div class="step-text" style="color: var(--text-secondary); line-height: 1.6;">${result.arabic_scenario}</div>`;
+            html += '</div>';
+
+            if (result.requirements && result.requirements.length > 0) {
+                html += '<div class="result-label" style="margin: 24px 0 10px;">REQUIRED CONDITIONS - الشروط المطلوبة</div>';
+                result.requirements.forEach(req => {
+                    const questionInfo = mapFactToQuestion(req.fact);
+                    html += `
+                        <div class="step-card" style="border-left-color: var(--accent-gold);">
+                            <div class="step-title">${questionInfo.label}</div>
+                            <div class="step-text" style="color: var(--text-secondary); margin-bottom: 6px;">${questionInfo.arabic}</div>
+                            <div class="step-text" style="background: var(--bg-tertiary); padding: 8px 12px; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border-color);">
+                                <strong style="color: var(--accent-gold);">Necessary Value:</strong> ${formatValue(req.value)}
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            html += '</div>';
+            resultsDiv.innerHTML = html;
+        }
+
+        function showBackwardChain() {
+            document.getElementById('backwardResults').innerHTML = '';
+            selectedVerdict = null;
+            document.querySelectorAll('.verdict-option').forEach(opt => opt.classList.remove('active'));
+            document.getElementById('backwardModal').style.display = 'block';
+        }
+
+        document.getElementById('verdictSelector').addEventListener('click', async (e) => {
+            if (e.target.classList.contains('verdict-option')) {
+                document.querySelectorAll('.verdict-option').forEach(opt => opt.classList.remove('active'));
+                e.target.classList.add('active');
+                selectedVerdict = e.target.dataset.verdict;
+                await analyzeBackward(selectedVerdict);
+            }
+        });
+
+        function mapFactToQuestion(fact) {
+            const mapping = {
+                'offer_made': { label: 'Q1: Was a clear OFFER made?', arabic: 'عرض واضح ومحدد من أحد الطرفين' },
+                'acceptance_communicated': { label: 'Q2: Was the offer ACCEPTED?', arabic: 'قبول العرض وإبلاغه لمقدم العرض' },
+                'consideration_value': { label: 'Q3: Consideration VALUE (USD)?', arabic: 'قيمة المقابل المتبادل بالدولار' },
+                'contract_legality': { label: 'Q4: Legal purpose contract?', arabic: 'العقد لغرض قانوني' },
+                'youngest_party_age': { label: 'Q5: Age of YOUNGEST party?', arabic: 'عمر أصغر طرف مشارك' },
+                'contract_type': { label: 'Q6: Contract TYPE?', arabic: 'نوع العقد: ضروريات أو كماليات' },
+                'duress_physical': { label: 'Q7: Physical DURESS?', arabic: 'إكراه جسدي أو تهديد' },
+                'duress_economic': { label: 'Q8: Economic DURESS?', arabic: 'إكراه اقتصادي أو ضغط مالي' },
+                'undue_influence': { label: 'Q9: Undue INFLUENCE?', arabic: 'نفوذ غير مشروع' },
+                'fraud': { label: 'Q10: FRAUD detected?', arabic: 'احتيال أو خداع متعمد' },
+                'misrepresentation': { label: 'Q11: MISREPRESENTATION?', arabic: 'تضليل أو بيانات كاذبة' }
+            };
+            return mapping[fact] || { label: fact, arabic: '' };
+        }
+
+        function formatValue(value) {
+            if (value === 'yes') return 'YES';
+            if (value === 'no') return 'NO';
+            if (value === '>0') return 'Greater than 0';
+            if (value === '>=18') return '18 or older';
+            if (value === '<18') return 'Under 18';
+            if (value === '=0') return 'Equal to 0';
+            return value;
+        }
+
+        async function searchCase() {
+            if (!lastPrecedent || lastPrecedent === 'None') {
+                alert('Please analyze a contract first.');
+                return;
+            }
+            try {
+                await fetch('/search_case', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ case: lastPrecedent })
+                });
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function resetForm() {
+            document.querySelectorAll('.toggle-input').forEach(cb => cb.checked = false);
+            document.getElementById('consideration_value').value = '0';
+            document.getElementById('youngest_party_age').value = '0';
+            document.getElementById('contract_type').value = 'non-essential';
+            document.getElementById('ruleResult').textContent = 'Awaiting analysis...';
+            document.getElementById('precedentResult').textContent = 'None';
+            document.getElementById('precedentResult').className = 'result-value';
+            lastReasoningChain = null;
+            lastPrecedent = null;
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function (event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>

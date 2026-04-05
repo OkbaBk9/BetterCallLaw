@@ -1,0 +1,193 @@
+[
+    {
+        "rule_number": 1,
+        "rule_name": "Mutual Assent Formation",
+        "trigger_condition": {
+            "offer_made": "yes",
+            "acceptance_communicated": "yes"
+        },
+        "result": {
+            "mutual_assent": "yes"
+        },
+        "explanation": "بما أنه تم تقديم عرض وتم قبوله، فقد تحقق التراضي المتبادل."
+    },
+    {
+        "rule_number": 2,
+        "rule_name": "Prima Facie Contract",
+        "trigger_condition": {
+            "mutual_assent": "yes",
+            "consideration_present": "yes"
+        },
+        "result": {
+            "prima_facie_contract": "yes"
+        },
+        "explanation": "بما أن التراضي المتبادل موجود والمقابل موجود، فقد تشكل عقد مبدئي."
+    },
+    {
+        "rule_number": 3,
+        "rule_name": "Valid Enforceable Contract",
+        "type": "final",
+        "trigger_condition": {
+            "prima_facie_contract": "yes",
+            "contract_legality": "yes",
+            "party_capacity": "yes",
+            "free_consent": "yes"
+        },
+        "result": "عقد صحيح وقابل للتنفيذ - هذا العقد ملزم قانوناً وقابل للتنفيذ في المحكمة.",
+        "precedent": "Carlill v Carbolic Smoke Ball Company",
+        "explanation": "بما أن العقد المبدئي موجود، وهو قانوني، والأطراف لديهم الأهلية، والرضا حر، فإن العقد صحيح."
+    },
+    {
+        "rule_number": 4,
+        "rule_name": "Consideration Presence (Nominal)",
+        "logic": "numerical",
+        "trigger_condition": {
+            "consideration_value": ">0"
+        },
+        "result": {
+            "consideration_present": "yes"
+        },
+        "explanation": "بما أن قيمة المقابل > 0، يعتبر المقابل موجوداً وكافياً."
+    },
+    {
+        "rule_number": 5,
+        "rule_name": "Consideration Presence (High Value)",
+        "logic": "numerical",
+        "trigger_condition": {
+            "consideration_value": ">10000"
+        },
+        "result": {
+            "consideration_present": "yes",
+            "high_value_contract": "yes"
+        },
+        "explanation": "بما أن قيمة المقابل > 10000، يعتبر المقابل جوهرياً."
+    },
+    {
+        "rule_number": 6,
+        "rule_name": "Minor Party Capacity Check",
+        "logic": "numerical",
+        "trigger_condition": {
+            "youngest_party_age": "<18"
+        },
+        "result": {
+            "party_capacity": "no",
+            "minor_involved": "yes"
+        },
+        "explanation": "بما أن عمر الطرف < 18، فالأهلية القانونية مفقودة (قاصر)."
+    },
+    {
+        "rule_number": 7,
+        "rule_name": "Adult Party Capacity Check",
+        "logic": "numerical",
+        "trigger_condition": {
+            "youngest_party_age": ">=18"
+        },
+        "result": {
+            "party_capacity": "yes"
+        },
+        "explanation": "بما أن عمر الطرف >= 18، فالأهلية القانونية متوفرة."
+    },
+    {
+        "rule_number": 8,
+        "rule_name": "Void Contract - Minor",
+        "type": "final",
+        "logic": "AND",
+        "trigger_condition": {
+            "minor_involved": "yes",
+            "contract_type": "non-essential"
+        },
+        "result": "عقد باطل (قاصر) - التعاقد مع قاصر لغير الضروريات يعتبر باطلاً.",
+        "precedent": "Nash v Inman",
+        "explanation": "بما أن هناك قاصراً والعقد ليس للضروريات، فإن العقد باطل."
+    },
+    {
+        "rule_number": 9,
+        "rule_name": "Free Consent Establishment",
+        "type": "intermediate",
+        "logic": "AND",
+        "trigger_condition": {
+            "duress_physical": "no",
+            "duress_economic": "no",
+            "undue_influence": "no",
+            "fraud": "no",
+            "misrepresentation": "no"
+        },
+        "result": {
+            "free_consent": "yes"
+        },
+        "explanation": "بما أنه لم يتم الإبلاغ عن إكراه أو نفوذ أو احتيال، فإن الرضا الحر متحقق."
+    },
+    {
+        "rule_number": 10,
+        "rule_name": "Voidable - Physical Duress",
+        "type": "final",
+        "logic": "OR",
+        "trigger_condition": {
+            "duress_physical": "yes"
+        },
+        "result": "عقد قابل للإبطال (إكراه) - تم العقد تحت تهديد جسدي. يمكن للضحية إبطاله.",
+        "precedent": "Barton v Armstrong",
+        "explanation": "بما أن الإكراه الجسدي قد وقع، فإن العقد قابل للإبطال."
+    },
+    {
+        "rule_number": 11,
+        "rule_name": "Voidable - Economic Duress",
+        "type": "final",
+        "logic": "OR",
+        "trigger_condition": {
+            "duress_economic": "yes"
+        },
+        "result": "عقد قابل للإبطال (إكراه اقتصادي) - تم العقد تحت ضغط مالي.",
+        "precedent": "Atlas Express v Kafco",
+        "explanation": "بما أن الإكراه الاقتصادي قد وقع، فإن العقد قابل للإبطال."
+    },
+    {
+        "rule_number": 12,
+        "rule_name": "Voidable - Undue Influence",
+        "type": "final",
+        "logic": "OR",
+        "trigger_condition": {
+            "undue_influence": "yes"
+        },
+        "result": "عقد قابل للإبطال (تأثير غير مشروع) - ضغط مفرط واستغلال للثقة.",
+        "precedent": "Williams v Bayley",
+        "explanation": "بما أن التأثير غير المشروع قد وقع، فإن العقد قابل للإبطال."
+    },
+    {
+        "rule_number": 13,
+        "rule_name": "Voidable - Fraud/Misprepresentation",
+        "type": "final",
+        "logic": "OR",
+        "trigger_condition": {
+            "fraud": "yes",
+            "misrepresentation": "yes"
+        },
+        "result": "عقد قابل للإبطال (احتيال/تضليل) - بيانات كاذبة دعت للاتفاق.",
+        "precedent": "Derry v Peek",
+        "explanation": "بما أن الاحتيال أو التضليل قد وقع، فإن العقد قابل للإبطال."
+    },
+    {
+        "rule_number": 14,
+        "rule_name": "Void - Illegal Purpose",
+        "type": "final",
+        "logic": "OR",
+        "trigger_condition": {
+            "contract_legality": "no"
+        },
+        "result": "عقد باطل (غير قانوني) - العقد لغرض غير قانوني يعتبر باطلاً وغير قابل للتنفيذ.",
+        "precedent": "Pearce v Brooks",
+        "explanation": "بما أن العقد غير قانوني، فهو باطل."
+    },
+    {
+        "rule_number": 15,
+        "rule_name": "No Consideration",
+        "type": "final",
+        "logic": "numerical",
+        "trigger_condition": {
+            "consideration_value": "=0"
+        },
+        "result": "غير قابل للتنفيذ - لا يوجد مقابل. وعد تبرعي.",
+        "precedent": "Thomas v Thomas",
+        "explanation": "بما أن قيمة المقابل هي 0، فإن الوعد غير قابل للتنفيذ."
+    }
+]
