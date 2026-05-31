@@ -1,10 +1,9 @@
 from flask import Flask, render_template, request, jsonify
 from inference_engine import InferenceEngine
 from legal_scraper import LegalScraper
-import webbrowser
-from threading import Timer
+import os
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='static', template_folder='templates')
 engine = InferenceEngine('rules.json')
 scraper = LegalScraper()
 
@@ -39,13 +38,10 @@ def search_case():
     data = request.json
     case_name = data.get('case', '')
     if case_name and case_name != 'None':
-        scraper.search_case(case_name, open_browser=True)
+        scraper.search_case(case_name, open_browser=False)
         return jsonify({'status': 'success'})
     return jsonify({'status': 'no_case'})
 
-def open_browser():
-    webbrowser.open_new('http://127.0.0.1:5000/')
-
 if __name__ == '__main__':
-    Timer(1.5, open_browser).start()
+    app.run(debug=False)
     app.run(port=5000, debug=False)
